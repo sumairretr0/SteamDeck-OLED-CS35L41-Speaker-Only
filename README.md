@@ -25,8 +25,6 @@ permanently unresponsive on the I²C bus.
 - Linux boot logs show:
 nau8821 i2c-*: failed to read device id (-110)
 
-markdown
-Copy code
 - `-110` = I²C timeout (no ACK from hardware)
 - No sound card is registered in Linux
 - Speakers and headphones do not work in SteamOS, Bazzite, or other Linux distros
@@ -41,9 +39,6 @@ CPU (ACP / SOF)
 └── Machine Driver
 └── NAU88L21 codec ← required
 └── CS35L41 amps → speakers
-
-markdown
-Copy code
 
 If the codec probe fails, **the entire sound card fails to register**.
 This is by design in the current Linux driver.
@@ -104,8 +99,6 @@ CPU (ACP / SOF)
 └── Speaker-Only Machine Driver
 └── CS35L41 amps → internal speakers
 
-yaml
-Copy code
 
 This mirrors Windows’ effective behavior and restores usable audio.
 
@@ -142,18 +135,6 @@ Things that do **not** work:
 
 The only viable fix is at the **ASoC machine driver level**.
 
----
-
-## Status
-
-| Component | Status |
-|---------|-------|
-| Internal speakers | ✅ Enabled |
-| Headphone jack | ❌ Disabled |
-| Microphone | ❌ Disabled |
-| Kernel scope | ASoC machine driver |
-| Tested OS | Bazzite (rpm-ostree) |
-| Risk level | Medium (kernel code) |
 
 ---
 
